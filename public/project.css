@@ -1,0 +1,471 @@
+/* Project chooser, module list and local source inspector */
+.projectStart {
+  display: flex;
+  justify-content: flex-start;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  width: 100%;
+  max-width: 600px;
+  margin: 13px auto 0;
+  gap: 14px;
+  padding: 15px 21px;
+  border-radius: 15px;
+  text-align: left;
+}
+.projectStart:hover {
+  border-color: coral;
+}
+.projectStart > img:first-child {
+  width: 40px;
+  height: 40px;
+  background: #f9e5ae;
+  opacity: 0.9;
+  padding: 10px;
+  border-radius: 12px;
+}
+[data-theme="dark"] .projectStart > img:first-child {
+  filter: none;
+}
+.projectStart > img:last-child {
+  margin-left: auto;
+}
+.projectStart span {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.projectStart strong {
+  font-size: 15px;
+}
+.projectDialog p {
+  margin: 8px 0 16px;
+}
+.pickZone {
+  display: grid;
+  justify-items: center;
+  padding: 26px 12px 22px;
+  border: 1px dashed #8b9bb5;
+  background: var(--canvas);
+  border-radius: 15px;
+  text-align: center;
+}
+.pickZone > img {
+  width: 30px;
+  height: 30px;
+}
+.pickZone > strong {
+  font-size: 16px;
+  margin: 10px 0 4px;
+}
+.pickZone .row {
+  margin-top: 18px;
+  justify-content: center;
+}
+.pickZone button {
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.pickZone button:hover {
+  color: var(--accent);
+}
+#tryProject {
+  background: var(--faint);
+  color: var(--accent);
+}
+.projectDialog .limits {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 12px 0;
+}
+.selection {
+  display: grid;
+  max-height: 24vh;
+  overflow: auto;
+  margin: 6px 0 15px;
+  gap: 2px;
+}
+.selection > div {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.selection span {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.selection button {
+  padding: 6px;
+}
+#projectError {
+  color: var(--accent);
+  font-size: 13px;
+}
+#scanProgress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--accent);
+}
+.panelTitle {
+  font-size: 16px;
+}
+.panelTitle img {
+  width: 23px;
+  height: 23px;
+}
+.projectCounts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-radius: 13px;
+  margin: 20px 0 15px;
+  padding: 16px 0;
+  background: var(--canvas);
+  text-align: center;
+}
+.projectCounts > div + div {
+  border-left: 1px solid var(--line);
+}
+.projectCounts b {
+  display: block;
+  font-size: 23px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.projectTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px 0 10px;
+}
+.projectTabs button {
+  color: var(--muted);
+  padding: 7px 12px;
+  font-size: 13px;
+}
+.projectTabs button.selected {
+  color: var(--accent);
+  background: var(--faint);
+  font-weight: 600;
+}
+.projectFiles,
+.projectEdges {
+  overflow: auto;
+  max-height: 42vh;
+  border-block: 1px solid var(--line);
+}
+.projectFile {
+  display: flex;
+  width: 100%;
+  gap: 14px;
+  font-size: 13px;
+  padding: 12px 5px;
+  text-align: left;
+  border-radius: 0;
+  justify-content: start;
+}
+.projectFile + .projectFile {
+  border-top: 1px solid var(--line);
+}
+.idChip {
+  font:
+    600 12px Consolas,
+    monospace;
+  flex: none;
+  letter-spacing: 0.3px;
+  background: var(--soft);
+  padding: 7px;
+  border-radius: 8px;
+}
+.fileTitle {
+  flex: 1;
+  min-width: 0;
+}
+.fileTitle strong,
+.fileTitle small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fileTitle strong {
+  font-size: 14px;
+}
+.fileTitle small {
+  margin-top: 3px;
+}
+.projectFile .label {
+  color: var(--ok);
+  max-width: 32%;
+  text-align: right;
+}
+.projectFile[data-flag="true"] .label {
+  color: var(--accent);
+}
+.projectHint {
+  display: block;
+  margin: 15px 0 10px;
+}
+.projectEdges small {
+  display: block;
+  padding: 10px 4px;
+}
+.projectEdges button {
+  display: flex;
+  font:
+    13px Consolas,
+    "Microsoft YaHei",
+    monospace;
+  padding: 9px 10px;
+}
+.cycle {
+  background: var(--faint);
+  color: var(--accent);
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+.cycle img {
+  margin-right: 10px;
+}
+.projectRail p {
+  font-size: 13px;
+  margin-top: 13px;
+  color: var(--muted);
+  line-height: 1.85;
+}
+.projectDetail h3 {
+  margin: 14px 0 4px;
+  overflow-wrap: anywhere;
+}
+#snippet {
+  background: #172232;
+  color: #dae4f2;
+  overflow: auto;
+  border-radius: 12px;
+  font-size: 13px;
+  white-space: pre;
+  padding: 10px 0;
+  line-height: 1.9;
+}
+#snippet div {
+  width: max-content;
+  min-width: 100%;
+  padding: 0 14px;
+}
+#snippet .chosen {
+  background: #36445c;
+  color: #fff;
+}
+#snippet i {
+  display: inline-block;
+  width: 4em;
+  text-align: right;
+  color: #9aacc5;
+  padding-right: 14px;
+  font:
+    12px Consolas,
+    monospace;
+}
+#snippet .chosen i {
+  color: #ffaf83;
+}
+#snippet code {
+  font-family: Consolas, "Microsoft YaHei", monospace;
+}
+.detailGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.detailGrid > div {
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 12px;
+  max-height: 32vh;
+  overflow: auto;
+}
+.detailGrid button {
+  display: flex;
+  width: 100%;
+  padding: 6px 7px;
+  justify-content: flex-start;
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.detailGrid small,
+.detailGrid b {
+  display: block;
+  padding: 6px;
+}
+.linkRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.linkRow button + button {
+  width: auto;
+}
+@media (max-height: 875px) and (min-width: 741px) {
+  .hero svg {
+    height: 61px;
+  }
+  .hero h1 {
+    font-size: 29px;
+    margin: 1px 0;
+  }
+  .hero p {
+    margin-bottom: 14px;
+  }
+  .cards {
+    margin-top: 17px;
+    gap: 10px;
+  }
+  .cards button {
+    padding: 13px 18px;
+  }
+  .projectStart {
+    margin-top: 10px;
+    padding: 11px 18px;
+  }
+}
+@media (max-width: 740px) {
+  .projectStart {
+    margin-top: 9px;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .projectStart > img:first-child {
+    width: 33px;
+    height: 33px;
+    padding: 7px;
+  }
+  .projectStart span {
+    display: grid;
+    gap: 0;
+  }
+  .projectStart strong {
+    font-size: 14px;
+  }
+  .projectStart small {
+    font-size: 11px;
+  }
+  .projectCounts b {
+    font-size: 18px;
+  }
+  .projectCounts small {
+    font-size: 11px;
+  }
+  .projectCounts {
+    padding: 11px 0;
+    margin: 12px 0;
+  }
+  .projectFile {
+    gap: 6px;
+    padding: 10px 3px;
+  }
+  .projectFile .label {
+    font-size: 11px;
+  }
+  .projectFile img {
+    width: 13px;
+  }
+  .fileTitle strong {
+    font-size: 13px;
+  }
+  .fileTitle small {
+    font-size: 11px;
+  }
+  .projectTabs button {
+    padding: 7px 9px;
+  }
+  .detailGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .projectDialog .row button {
+    padding: 8px;
+  }
+  .projectDialog .wide {
+    padding: 14px;
+  }
+  .pickZone {
+    padding: 14px 8px;
+  }
+  .pickZone .row {
+    margin-top: 10px;
+  }
+  .pickZone > strong {
+    font-size: 14px;
+  }
+  .projectStart small {
+    overflow-wrap: anywhere;
+  }
+}
+
+.moduleLink {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr);
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 3px 0;
+}
+.moduleLink i {
+  font-size: 18px;
+  text-align: center;
+  color: var(--muted);
+  font-style: normal;
+}
+.moduleLink.loopLink i {
+  color: var(--accent);
+}
+.moduleLink button,
+.moduleLink .unresolved {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  text-align: left;
+  justify-content: flex-start;
+  font: inherit;
+  padding: 10px;
+}
+.moduleLink span {
+  font:
+    12px Consolas,
+    "Microsoft YaHei",
+    monospace;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.moduleLink b {
+  display: block;
+  font-weight: 550;
+  font-size: 13px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 100%;
+}
+.moduleLink .unresolved span {
+  color: var(--accent);
+}
+@media (max-width: 850px) {
+  .moduleLink button,
+  .moduleLink .unresolved {
+    padding: 8px 4px;
+    flex-direction: column;
+    align-items: start;
+    gap: 4px;
+  }
+  .moduleLink {
+    grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,294 @@
+#kbCount {
+  margin-left: auto;
+  color: #c2cede;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.library {
+  width: min(900px, 94vw);
+}
+.libraryGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 20px;
+}
+.noteEditor {
+  background: var(--canvas);
+  border-radius: 15px;
+  padding: 18px;
+  border: 1px solid var(--line);
+}
+.noteEditor > b {
+  display: block;
+  margin-bottom: 10px;
+}
+.noteEditor input,
+.noteEditor textarea {
+  margin: 4px 0 8px;
+  outline-offset: -1px;
+}
+.noteEditor textarea {
+  min-height: 148px;
+  max-height: 36vh;
+  resize: vertical;
+  font-size: 14px;
+}
+.noteEditor .switches {
+  margin: 4px 0 6px;
+}
+.noteEditor .switches small {
+  margin-left: auto;
+}
+#keepHelp {
+  display: block;
+  line-height: 1.6;
+  min-height: 40px;
+}
+#noteAlert {
+  color: var(--accent);
+  font-size: 12px;
+  margin: 6px 0 10px;
+}
+.noteEditor .row button {
+  font-size: 13px;
+}
+.noteSearch,
+.locateWrap label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 0 12px;
+  background: var(--canvas);
+}
+.noteSearch:focus-within,
+.locateWrap label:focus-within {
+  border-color: coral;
+}
+.noteSearch input,
+.locateWrap input {
+  margin: 0;
+  border: none;
+  background: none;
+  min-width: 0;
+  padding: 11px 0;
+  font-size: 13px;
+  outline: none;
+}
+.noteSearch img,
+.locateWrap img {
+  flex: none;
+  width: 16px;
+}
+.libraryMeta {
+  margin: 12px 0;
+  font-size: 13px;
+}
+.libraryMeta #importNote {
+  font-size: 12px;
+  padding: 7px 9px;
+  color: var(--accent);
+  background: var(--faint);
+}
+#noteList {
+  max-height: 340px;
+  overflow: auto;
+}
+.noteRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.noteRow > div {
+  white-space: nowrap;
+}
+.noteLink {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 10px;
+  align-items: baseline;
+  padding: 6px;
+  min-width: 0;
+  text-align: left;
+}
+.noteLink b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.noteLink span {
+  grid-column: 1/-1;
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.noteRow > div button {
+  padding: 7px;
+}
+.noteRow img {
+  width: 16px;
+}
+.emptyNotes {
+  padding: 26px 18px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  text-align: center;
+  font-size: 13px;
+}
+.noteSource {
+  margin-bottom: 14px;
+  max-height: 54vh;
+  overflow: auto;
+  background: var(--canvas);
+  border-radius: 12px;
+  padding: 14px 0;
+}
+.noteSource div {
+  display: flex;
+  padding: 7px 16px;
+  gap: 18px;
+  align-items: baseline;
+}
+.noteSource code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.75;
+  font-family: inherit;
+}
+.noteSource span {
+  min-width: 42px;
+  color: var(--muted);
+  font:
+    12px Consolas,
+    monospace;
+}
+.noteSource .sourceHit {
+  background: var(--faint);
+  color: var(--accent);
+}
+.library h3 {
+  overflow-wrap: anywhere;
+}
+.answer .sourceButton {
+  background: var(--soft);
+  font-size: 12px;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+  margin: 0 6px 14px 0;
+  text-align: left;
+}
+.locateWrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 8px;
+}
+.locateWrap label {
+  min-width: 0;
+  flex: 1;
+}
+.locateWrap .quickQuery {
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--accent);
+  background: var(--faint);
+  padding: 9px 10px;
+}
+.locateHits {
+  max-height: 42vh;
+  overflow: auto;
+}
+.locateHits p {
+  padding: 14px 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.locateHits button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 12px 9px;
+  border-block-end: 1px solid var(--line);
+  border-radius: 0;
+  gap: 13px;
+}
+.locateHits span {
+  color: var(--accent);
+  font:
+    600 12px Consolas,
+    monospace;
+  white-space: nowrap;
+}
+.locateHits b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.locateHits small {
+  margin-left: auto;
+  overflow-wrap: anywhere;
+  max-width: 54%;
+}
+@media (max-width: 760px) {
+  .libraryGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .libraryMeta {
+    margin: 6px 0;
+  }
+  #noteList {
+    max-height: 175px;
+  }
+  .noteEditor {
+    padding: 13px;
+  }
+  .noteEditor textarea {
+    min-height: 95px;
+    height: 110px;
+  }
+  .noteEditor > b {
+    margin-bottom: 2px;
+  }
+  #keepHelp {
+    min-height: 0;
+  }
+  .noteSource div {
+    padding: 8px;
+    gap: 8px;
+  }
+  .noteSource span {
+    min-width: 30px;
+  }
+  .locateWrap {
+    flex-wrap: wrap;
+  }
+  .locateWrap label {
+    flex-basis: 100%;
+  }
+  .locateWrap .quickQuery {
+    padding: 6px 10px;
+  }
+  .locateHits button {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .locateHits small {
+    max-width: 100%;
+    width: 100%;
+  }
+  .locateWrap input {
+    font-size: 12px;
+  }
+}

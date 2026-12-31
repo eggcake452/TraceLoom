@@ -1,0 +1,17 @@
+services:
+  traceloom:
+    build: .
+    ports:
+      - "127.0.0.1:3721:3721"
+    environment:
+      GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:-}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:-}
+      ORIGIN: http://localhost:3721
+    read_only: true
+    volumes:
+      - history:/app/.data
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  history:

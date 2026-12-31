@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TraceLoom · 迹织</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="page.css" />
+    <script src="page.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"
+        ><img src="mark.svg" width="36" height="36" alt="" />TraceLoom</a
+      ><span>v0.8.0</span>
+      <nav>
+        <a href="#guide" data-en="Quick start">使用指南</a
+        ><button id="language">English</button>
+      </nav>
+    </header>
+    <main>
+      <section>
+        <div class="intro">
+          <div class="eyebrow"><i></i>LOCAL AI / OPEN SOURCE</div>
+          <h1 data-en="Follow the links between your files.">
+            从一个文件，<br />看懂项目结构。
+          </h1>
+          <p
+            data-en="Find who imports a module or where a function starts. Search your notes and follow each citation to its original line. Local AI is optional."
+          >
+            查找引用某个模块的文件，定位函数定义，或从知识库里找答案。点击引用就能回到原文。也可以用本机模型审查代码片段和日志。
+          </p>
+          <div class="actions">
+            <a class="cta" href="../" data-en="Open workspace ↗">打开工作台 ↗</a
+            ><button id="watch" data-en="Watch demo · 32s ▷">
+              观看演示 · 32 秒 ▷
+            </button>
+          </div>
+        </div>
+        <figure>
+          <div class="bar">
+            <i></i><i></i><i></i><span>TraceLoom / Workspace</span>
+          </div>
+          <img
+            src="map.png"
+            alt="Module map with incoming and outgoing dependencies"
+          />
+        </figure>
+      </section>
+      <div class="guide" id="guide">
+        <h2 data-en="Try a review in three steps">三步完成第一次分析</h2>
+        <div class="steps">
+          <article>
+            <b>01</b>
+            <h3 data-en="Load a sample">载入示例</h3>
+            <p
+              data-en="Choose Project review and try the sample, or select a local folder. No model is required."
+            >
+              选择「项目审查」和「体验示例」，也可导入自己的项目文件夹。这个流程无需模型。
+            </p>
+          </article>
+          <article>
+            <b>02</b>
+            <h3 data-en="Explore dependencies">查看依赖关系</h3>
+            <p
+              data-en="Open Map after reviewing. Select view.tsx to see both sides of a cycle. Click a line number to inspect its import."
+            >
+              审查后点「依赖图」，选中 view.tsx
+              查看循环。点击行号核对导入语句，也可以按文件名查找。
+            </p>
+          </article>
+          <article>
+            <b>03</b>
+            <h3 data-en="Check and export">核对并导出</h3>
+            <p
+              data-en="Export a Markdown report with file IDs. Use the preview to include a path key if needed."
+            >
+              默认报告用编号表示文件。若需要路径，可以在「预览与选项」中附上文件对应表。
+            </p>
+          </article>
+        </div>
+      </div>
+    </main>
+    <footer>
+      TraceLoom · ISC
+      <span data-en="For local, single-user review">适用于个人本机分析</span>
+    </footer>
+    <dialog aria-labelledby="watch">
+      <form method="dialog"><button aria-label="Close / 关闭">✕</button></form>
+      <video
+        controls
+        playsinline
+        preload="none"
+        poster="map.png"
+        aria-label="TraceLoom 演示 · English and Chinese captions"
+        src="demo.mp4"
+      ></video>
+      <p id="demoStep"></p>
+      <a
+        class="altDemo"
+        href="walkthrough.gif"
+        target="_blank"
+        rel="noopener"
+        data-en="View the GIF instead ↗"
+        >查看动图 ↗</a
+      >
+    </dialog>
+  </body>
+</html>
